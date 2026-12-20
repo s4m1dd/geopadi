@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e9">
+<title>GeoPadi Grobogan — Atlas Produktivitas Padi Sawah</title>
+<meta name="description" content="Atlas WebGIS data produktivitas, produksi, dan luas panen padi sawah pada 19 kecamatan di Kabupaten Grobogan, tahun 2024.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="page-width header-inner">
+    <a class="wordmark" href="#beranda" aria-label="GeoPadi Grobogan, ke beranda"><span class="wordmark-mark">G.</span><span>GeoPadi <i>Grobogan</i></span></a>
+    <button class="menu-toggle" id="navToggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    <nav class="site-nav" id="navLinks" aria-label="Navigasi utama">
+      <a href="#ringkasan">Ringkasan</a>
+      <a href="#peta-section">Peta</a>
+      <a href="#analisis">Analisis</a>
+      <a href="#data">Data</a>
+      <a href="#metodologi">Metode</a>
+      <a href="#galeri">Peta cetak</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main">
+  <div class="top-band">
+  <section class="hero page-width" id="beranda">
+    <div class="hero-copy">
+      <p class="overline"><span>Atlas pertanian</span><span class="overline-rule"></span><span>01 / Grobogan</span></p>
+      <h1>Produktivitas<br><em>padi sawah</em><br>di Grobogan.</h1>
+      <p class="hero-lead">Membaca perbedaan hasil panen dari satu kecamatan ke kecamatan lain melalui data produksi, luas panen, dan peta tematik.</p>
+      <p class="hero-meta">Jawa Tengah <span>·</span> Data 2024 <span>·</span> 19 kecamatan</p>
+      <div class="hero-actions">
+        <a class="text-link" href="#peta-section">Jelajahi peta <span aria-hidden="true">↘</span></a>
+        <a class="quiet-link" href="assets/peta-produktivitas.pdf" target="_blank" rel="noopener">Buka peta cetak <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="summary-band" id="ringkasan" aria-label="Ringkasan data pertanian">
+    <div class="page-width summary-inner">
+      <p class="summary-intro">Catatan<br><em>data 2024</em></p>
+      <div class="summary-item"><strong id="stat-kecamatan">19</strong><span>Kecamatan</span></div>
+      <div class="summary-item"><strong id="stat-produksi">735.184</strong><span>Ton produksi</span></div>
+      <div class="summary-item"><strong id="stat-luas">119.068</strong><span>Hektare panen</span></div>
+      <div class="summary-item"><strong id="stat-rata">6,17</strong><span>Ton/ha · rerata kecamatan</span></div>
+    </div>
+  </section>
+
+  <section class="intro-section page-width">
+    <div class="section-index"><span>01</span><span>Ruang lingkup</span></div>
+    <div class="intro-grid">
+      <h2>Angka yang sama,<br><em>lanskap yang berbeda.</em></h2>
+      <div class="intro-text">
+        <p>Data produksi kabupaten menyamarkan perbedaan antarwilayah. Peta ini mengurai data sampai tingkat kecamatan agar nilai produktivitas bisa dibaca bersama posisi geografisnya.</p>
+        <p>Produktivitas dihitung dari produksi padi sawah dibagi luas panen. Nilai tersebut kemudian dikelompokkan menjadi lima kelas untuk keperluan pemetaan.</p>
+        <div class="extremes">
+          <div><span>Tertinggi</span><b>Godong <i>6,48 ton/ha</i></b></div>
+          <div><span>Terendah</span><b>Gabus <i>5,99 ton/ha</i></b></div>
+          <div><span>Luas panen terbesar</span><b>Gabus <i>8.635 ha</i></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section" id="peta-section">
+    <div class="page-width">
+      <div class="section-heading map-heading">
+        <div>
+          <div class="section-index"><span>02</span><span>Peta tematik</span></div>
+          <h2>Di mana hasilnya<br><em>paling tinggi?</em></h2>
+        </div>
+        <p>Warna menunjukkan kelas produktivitas padi sawah. Pilih kecamatan pada peta untuk melihat produksi dan luas panennya.</p>
+      </div>
+      <form class="map-tools" id="form-cari">
+        <label for="pilih-kecamatan">Temukan kecamatan</label>
+        <select id="pilih-kecamatan">
+          <option value="">Pilih nama kecamatan</option>
+        </select>
+        <button type="submit" class="map-search">Tampilkan <span aria-hidden="true">↗</span></button>
+        <span class="map-hint">19 kecamatan · batas administrasi Kabupaten Grobogan</span>
+      </form>
+      <div class="map-layout">
+        <div class="map-frame">
+          <div id="map" role="application" aria-label="Peta interaktif produktivitas padi sawah Kabupaten Grobogan"></div>
+          <div class="map-loading" id="mapLoading">Memuat peta…</div>
+          <div class="map-credit">Batas kecamatan · WGS 84</div>
+        </div>
+        <aside class="map-aside" aria-label="Legenda peta produktivitas">
+          <p class="aside-label">Kunci peta <span>2024</span></p>
+          <h3>Produktivitas<br><em>ton per hektare</em></h3>
+          <ol class="map-legend">
+            <li><span class="swatch" style="--swatch:#b5f7f0"></span><span>Sangat rendah</span><b>5,99–6,04</b></li>
+            <li><span class="swatch" style="--swatch:#89bae3"></span><span>Rendah</span><b>&gt;6,04–6,17</b></li>
+            <li><span class="swatch" style="--swatch:#5c7ed5"></span><span>Sedang</span><b>&gt;6,17–6,28</b></li>
+            <li><span class="swatch" style="--swatch:#3041c8"></span><span>Tinggi</span><b>&gt;6,28–6,40</b></li>
+            <li><span class="swatch" style="--swatch:#0404ba"></span><span>Sangat tinggi</span><b>&gt;6,40–6,48</b></li>
+          </ol>
+          <div class="map-aside-note"><span class="note-line"></span><p>Klik bidang kecamatan untuk membuka rincian. Warna mewakili produktivitas, bukan total produksi.</p></div>
+        </aside>
+      </div>
+      <p class="map-caption"><span>Gambar 01</span> Sebaran produktivitas padi sawah antar kecamatan. Batas wilayah bersumber dari layer administrasi proyek QGIS.</p>
+    </div>
+  </section>
+
+  <section class="analysis-section page-width" id="analisis">
+    <div class="section-heading">
+      <div>
+        <div class="section-index"><span>03</span><span>Analisis atribut</span></div>
+        <h2>Luas panen dan<br><em>produksi bergerak searah.</em></h2>
+      </div>
+      <p>Di antara 19 kecamatan, luas panen dan produksi memiliki korelasi positif yang kuat. Hubungan ini menunjukkan pola bersama, bukan bukti bahwa luas panen menjadi satu-satunya faktor penentu produksi.</p>
+    </div>
+    <div class="analysis-grid">
+      <figure class="chart-figure scatter-figure">
+        <figcaption><span>01 / Hubungan antarvariabel</span><strong>Luas panen × produksi</strong></figcaption>
+        <div class="chart-box"><canvas id="grafik-korelasi" aria-label="Diagram pencar luas panen dan produksi padi tiap kecamatan"></canvas></div>
+      </figure>
+      <div class="correlation-note">
+        <p class="aside-label">Korelasi Pearson <span>n = 19</span></p>
+        <div class="correlation-value"><strong id="korelasi-r">-</strong><span id="korelasi-tafsir">-</span></div>
+        <dl class="equation-list">
+          <div><dt>Koefisien determinasi</dt><dd id="korelasi-r2">-</dd></div>
+          <div><dt>Regresi linear</dt><dd id="regresi-persamaan">-</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="chart-grid">
+      <figure class="chart-figure">
+        <figcaption><span>02 / Luas panen</span><strong>Hektare per kecamatan</strong></figcaption>
+        <div class="chart-box chart-box-tall"><canvas id="grafik-luas" aria-label="Grafik luas panen padi sawah per kecamatan"></canvas></div>
+      </figure>
+      <figure class="chart-figure">
+        <figcaption><span>03 / Produktivitas</span><strong>Ton per hektare</strong></figcaption>
+        <div class="chart-box chart-box-tall"><canvas id="grafik-produktivitas" aria-label="Grafik produktivitas padi sawah per kecamatan"></canvas></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="data-section" id="data">
+    <div class="page-width">
+      <div class="section-heading data-heading">
+        <div>
+          <div class="section-index"><span>04</span><span>Tabel atribut</span></div>
+          <h2>Sembilan belas<br><em>catatan kecamatan.</em></h2>
+        </div>
+        <p>Urutan dimulai dari produktivitas tertinggi. Pilih satu baris untuk menyorot lokasinya pada peta.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption class="sr-only">Data produksi, luas panen, dan produktivitas padi sawah per kecamatan di Kabupaten Grobogan tahun 2024</caption>
+          <thead><tr><th scope="col">No.</th><th scope="col">Kecamatan</th><th scope="col">Produksi <small>ton</small></th><th scope="col">Luas panen <small>ha</small></th><th scope="col">Produktivitas <small>ton/ha</small></th><th scope="col">Kelas</th></tr></thead>
+          <tbody id="tabel-data"></tbody>
+        </table>
+      </div>
+      <p class="data-source">Sumber: atribut layer <code>grobogan_padi</code> dalam GeoPackage proyek. Nilai disajikan sebagaimana tersimpan pada data tahun 2024.</p>
+    </div>
+  </section>
+
+  <section class="method-section page-width" id="metodologi">
+    <div class="section-index"><span>05</span><span>Metode</span></div>
+    <div class="method-grid">
+      <div>
+        <h2>Dari tabel<br><em>menjadi peta.</em></h2>
+        <p>Rangkaian pengolahan dilakukan dalam QGIS sebelum atribut dan geometri disajikan sebagai WebGIS.</p>
+      </div>
+      <ol class="method-list">
+        <li><span>01</span><div><b>Siapkan data</b><p>Data produksi, luas panen, dan batas kecamatan Grobogan.</p></div></li>
+        <li><span>02</span><div><b>Hubungkan atribut</b><p>Samakan nama kecamatan dan gabungkan data dengan geometri wilayah.</p></div></li>
+        <li><span>03</span><div><b>Hitung produktivitas</b><p>Produksi padi sawah (ton) dibagi luas panen (ha).</p></div></li>
+        <li><span>04</span><div><b>Kelompokkan nilai</b><p>Gunakan lima kelas graduated untuk membedakan nilai di peta.</p></div></li>
+        <li><span>05</span><div><b>Sajikan untuk web</b><p>Geometri, label, legenda, dan atribut ditampilkan dalam Leaflet.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gallery-section" id="galeri">
+    <div class="page-width">
+      <div class="section-heading gallery-heading">
+        <div><div class="section-index"><span>06</span><span>Arsip kartografi</span></div><h2>Tiga cara membaca<br><em>panen Grobogan.</em></h2></div>
+        <p>Ekspor peta dari proyek QGIS. Buka PNG untuk pratinjau atau PDF untuk versi cetak.</p>
+      </div>
+      <div class="map-archive">
+        <article class="archive-item">
+          <a class="archive-image" href="assets/peta-produktivitas.png" target="_blank" rel="noopener"><img src="assets/peta-produktivitas.png" alt="Peta produktivitas padi sawah per kecamatan" width="3507" height="2480" loading="lazy"></a>
+          <div class="archive-caption"><span>01 · Rasio hasil</span><h3>Produktivitas</h3><p>Ton per hektare</p><div><a href="assets/peta-produktivitas.png" target="_blank" rel="noopener">PNG ↗</a><a href="assets/peta-produktivitas.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
+        </article>
+        <article class="archive-item">
+          <a class="archive-image" href="assets/peta-produksi.png" target="_blank" rel="noopener"><img src="assets/peta-produksi.png" alt="Peta total produksi padi sawah per kecamatan" width="3507" height="2480" loading="lazy"></a>
+          <div class="archive-caption"><span>02 · Total hasil</span><h3>Produksi</h3><p>Ton padi sawah</p><div><a href="assets/peta-produksi.png" target="_blank" rel="noopener">PNG ↗</a><a href="assets/peta-produksi.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
+        </article>
+        <article class="archive-item">
+          <a class="archive-image" href="assets/peta-luas-panen.png" target="_blank" rel="noopener"><img src="assets/peta-luas-panen.png" alt="Peta luas panen padi sawah per kecamatan" width="3507" height="2480" loading="lazy"></a>
+          <div class="archive-caption"><span>03 · Cakupan tanam</span><h3>Luas panen</h3><p>Hektare</p><div><a href="assets/peta-luas-panen.png" target="_blank" rel="noopener">PNG ↗</a><a href="assets/peta-luas-panen.pdf" target="_blank" rel="noopener">PDF ↗</a></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="page-width footer-main">
+    <a class="wordmark footer-wordmark" href="#beranda"><span class="wordmark-mark">G.</span><span>GeoPadi <i>Grobogan</i></span></a>
+    <p>Atlas WebGIS produktivitas padi sawah<br>Kabupaten Grobogan · Data 2024</p>
+    <p class="footer-source">Data atribut: proyek QGIS Grobogan<br>Batas administrasi: layer kecamatan</p>
+  </div>
+  <div class="page-width footer-bottom"><span>© 2026 GeoPadi Grobogan</span><a href="#beranda">Kembali ke awal ↑</a></div>
+</footer>
+
+<script src="js/leaflet.js"></script>
+<script src="js/rbush.min.js"></script>
+<script src="js/labelgun.min.js"></script>
+<script src="js/labels.js"></script>
+<script src="data/produktivitas.js"></script>
+<script src="js/map.js"></script>
+<script src="js/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
